@@ -13,7 +13,7 @@ class Customer:
 		self.purchase_history = purchase_history or []
 
 	def verify_user(self):
-		pass
+		return bool(self.purchase_history)
 
 
 class FoodItem:
@@ -29,10 +29,13 @@ class Menu:
 		self.items = items or []
 
 	def add_item(self, item):
-		pass
+		self.items.append(item)
 
 	def filter_by_category(self, category):
-		pass
+		return [item for item in self.items if item.category == category]
+
+	def sort_by_price(self, descending=False):
+		return sorted(self.items, key=lambda item: item.price, reverse=descending)
 
 
 class Transaction:
@@ -40,4 +43,21 @@ class Transaction:
 		self.selected_items = selected_items or []
 
 	def compute_total(self):
-		pass
+		return sum(item.price for item in self.selected_items)
+
+
+if __name__ == "__main__":
+	burger = FoodItem("Spicy Burger", 8.99, "Entrees", 4.8)
+	soda = FoodItem("Large Soda", 2.49, "Drinks", 4.2)
+	ice_cream = FoodItem("Vanilla Ice Cream", 3.75, "Desserts", 4.5)
+
+	menu = Menu()
+	menu.add_item(burger)
+	menu.add_item(soda)
+	menu.add_item(ice_cream)
+
+	print([item.name for item in menu.sort_by_price()])
+	print([item.name for item in menu.filter_by_category("Drinks")])
+
+	transaction = Transaction([burger, soda])
+	print(transaction.compute_total())
